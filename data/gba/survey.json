@@ -1,0 +1,67 @@
+{
+  "name": "GBA Cross-Border",
+  "choice": "Value",
+  "ordinal": ["age", "income(CNY)", "education"],
+  "cells": ["age", "education", "income(CNY)", "living in"],
+  "cost": ["Opt1_Fare", "Opt2_Fare"],
+  "time": ["Opt1_JourneyTime", "Opt2_JourneyTime"],
+  "options": {"1": "High-speed rail", "2": "Cross-border coach"},
+  "availability": {},
+  "profile": ["gender", "age", "education", "job", "income(CNY)", "living in"],
+  "groups": {
+    "income(CNY)": {"low": [1, 2], "high": [6, 7]},
+    "age": {"young": [1, 2], "older": [5, 6]},
+    "education": {"low": [1, 2, 3], "high": [4, 5]},
+    "living in": {"core": [3, 6], "outside": [1, 2, 4, 5, 7, 8, 9]},
+    "gender": {"female": [2]}
+  },
+  "available_code": 1,
+  "audit": {
+    "groups": {
+      "low_income": ["income(CNY)", "low"],
+      "high_income": ["income(CNY)", "high"],
+      "older": ["age", "older"],
+      "young": ["age", "young"],
+      "female": ["gender", "female"],
+      "low_older": ["low_income", "older"],
+      "low_education": ["education", "low"],
+      "high_education": ["education", "high"],
+      "income_education": ["low_income", "low_education"],
+      "age_education": ["older", "low_education"],
+      "triple": ["low_older", "low_education"],
+      "outside": ["living in", "outside"],
+      "core": ["living in", "core"],
+      "income_outside": ["low_income", "outside"],
+      "education_outside": ["low_education", "outside"],
+      "age_outside": ["older", "outside"],
+      "income_education_outside": ["income_education", "outside"],
+      "four_way": ["triple", "outside"],
+      "comparison": ["high_income", "young", "high_education", "core"],
+      "four_way_female": ["four_way", "female"]
+    },
+    "visibility": ["low_income", "high_income", "older", "young", "low_education", "high_education", "low_older", "income_education", "age_education", "outside", "core", "income_outside", "education_outside", "age_outside", "triple", "income_education_outside", "four_way", "comparison", "four_way_female"],
+    "contrasts": [["low_income", "high_income", ["High-speed rail", "Cross-border coach"]], ["older", "young", ["High-speed rail", "Cross-border coach"]], ["low_education", "high_education", ["High-speed rail", "Cross-border coach"]], ["outside", "core", ["High-speed rail", "Cross-border coach"]], ["four_way", "comparison", ["High-speed rail", "Cross-border coach"]], ["four_way", "others", ["High-speed rail", "Cross-border coach"]]],
+    "tables": [["age"], ["income(CNY)"], ["Value"], ["age", "income(CNY)"], ["education"], ["living in"], ["age", "education", "income(CNY)"], ["education", "income(CNY)", "living in"], ["age", "education", "income(CNY)", "living in"]],
+    "burden": ["income(CNY)", "age", "education", "living in"],
+    "valid_choices_only": true
+  },
+  "value_of_time": {"time": "B_JT", "cost": "B_FARE", "period": "minute"},
+  "utility": {
+    "ASC_HSR": {"High-speed rail": "intercept"},
+    "B_FARE": {"High-speed rail": "Opt1_Fare", "Cross-border coach": "Opt2_Fare"},
+    "B_JT": {"High-speed rail": "Opt1_JourneyTime", "Cross-border coach": "Opt2_JourneyTime"},
+    "B_TR": {"High-speed rail": "Opt1_Transfers", "Cross-border coach": "Opt2_Transfers"},
+    "B_DELAY": {"High-speed rail": "Opt1_AnticipatedDelay", "Cross-border coach": "Opt2_AnticipatedDelay"},
+    "B_RISK": {"High-speed rail": "Opt1_DelayRisk", "Cross-border coach": "Opt2_DelayRisk"},
+    "B_CROWD": {
+      "High-speed rail": {"field": "Opt1_Crowdedness", "order": ["Uncrowded", "Moderate", "Very crowded"]},
+      "Cross-border coach": {"field": "Opt2_Crowdedness", "order": ["Uncrowded", "Moderate", "Very crowded"]}
+    },
+    "B_INCOME_HSR": {"High-speed rail": "income(CNY)"},
+    "B_AGE_HSR": {"High-speed rail": "age"},
+    "B_EDU_HSR": {"High-speed rail": "education"},
+    "B_MALE_HSR": {"High-speed rail": {"field": "gender", "equals": 1}},
+    "B_HSR_EXP": {"High-speed rail": {"prefix": "Q16:", "equals": 1}},
+    "B_BUS_EXP": {"High-speed rail": {"prefix": "Q18:", "equals": 1}}
+  }
+}

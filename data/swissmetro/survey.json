@@ -1,0 +1,67 @@
+{
+  "name": "Swissmetro",
+  "choice": "CHOICE",
+  "ordinal": ["AGE", "INCOME"],
+  "cells": ["AGE", "INCOME"],
+  "cost": ["TRAIN_CO", "SM_CO", "CAR_CO"],
+  "time": ["TRAIN_TT", "SM_TT", "CAR_TT"],
+  "options": {"1": "Train", "2": "Swissmetro", "3": "Car"},
+  "availability": {"1": "TRAIN_AV", "2": "SM_AV", "3": "CAR_AV"},
+  "profile": ["SURVEY", "AGE", "MALE", "INCOME", "GA", "CAR_AV"],
+  "groups": {
+    "INCOME": {"low": [0, 1], "high": [3]},
+    "AGE": {"young": [1, 2], "older": [4, 5], "oldest": [5]},
+    "MALE": {"female": [0]}
+  },
+  "review": {
+    "severity": [0, 1, 2, 3],
+    "context": ["PURPOSE", "FIRST", "TICKET", "WHO", "LUGGAGE", "ORIGIN", "DEST"],
+    "modes": {"TRAIN": "Train", "SM": "Swissmetro", "CAR": "Car"},
+    "continuous": ["TRAIN_TT", "SM_TT", "CAR_TT", "TRAIN_CO", "SM_CO", "CAR_CO", "TRAIN_HE", "SM_HE"],
+    "categorical": ["SM_SEATS"]
+  },
+  "available_code": 1,
+  "audit": {
+    "groups": {
+      "low_income": ["INCOME", "low"],
+      "high_income": ["INCOME", "high"],
+      "older": ["AGE", "older"],
+      "young": ["AGE", "young"],
+      "female": ["MALE", "female"],
+      "low_older": ["low_income", "older"],
+      "oldest": ["AGE", "oldest"],
+      "low_oldest": ["low_income", "oldest"],
+      "low_oldest_female": ["low_oldest", "female"],
+      "high_young": ["high_income", "young"],
+      "high_oldest": ["high_income", "oldest"]
+    },
+    "visibility": ["low_income", "high_income", "older", "young", "oldest", "low_older", "low_oldest", "low_oldest_female", "high_young", "high_oldest"],
+    "contrasts": [["low_income", "high_income", ["Train", "Swissmetro", "Car"]], ["older", "young", ["Train", "Car"]], ["low_oldest", "others", ["Train"]]],
+    "tables": [["AGE"], ["INCOME"], ["CHOICE"], ["AGE", "INCOME"]],
+    "burden": ["INCOME", "AGE"],
+    "valid_choices_only": false
+  },
+  "value_of_time": {"time": "B_TIME", "cost": "B_COST", "period": "hour"},
+  "utility": {
+    "ASC_TRAIN": {"Train": "intercept"},
+    "ASC_SM": {"Swissmetro": "intercept"},
+    "B_TIME": {"Train": "TRAIN_TT", "Swissmetro": "SM_TT", "Car": "CAR_TT"},
+    "B_COST": {
+      "Train": {"field": "TRAIN_CO", "covered_by": "GA"},
+      "Swissmetro": {"field": "SM_CO", "covered_by": "GA"},
+      "Car": "CAR_CO"
+    },
+    "B_HE": {"Train": "TRAIN_HE", "Swissmetro": "SM_HE"},
+    "B_GA_TRAIN": {"Train": "GA"},
+    "B_GA_SM": {"Swissmetro": "GA"},
+    "B_FIRST_TRAIN": {"Train": "FIRST"},
+    "B_FIRST_SM": {"Swissmetro": "FIRST"},
+    "B_SEATS": {"Swissmetro": "SM_SEATS"},
+    "B_AGE_TRAIN": {"Train": "AGE"},
+    "B_AGE_SM": {"Swissmetro": "AGE"},
+    "B_INC_TRAIN": {"Train": "INCOME"},
+    "B_INC_SM": {"Swissmetro": "INCOME"},
+    "B_MALE_TRAIN": {"Train": "MALE"},
+    "B_MALE_SM": {"Swissmetro": "MALE"}
+  }
+}
